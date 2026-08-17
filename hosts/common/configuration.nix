@@ -34,8 +34,8 @@
     loader.efi.canTouchEfiVariables = true;
     kernel.sysctl = {"vm.swappiness" = 10;};
   };
-  
-  systemd ={
+
+  systemd = {
     sockets.systemd-rfkill.enable = false;
     services = {
       # Disable nerwork wait-online to speed up boot

@@ -15,30 +15,30 @@
   # List packages installed in system profile. To search, run:
   # $ nix search wget
   environment.gnome.excludePackages = with pkgs; [
-      gnome-photos
-      gnome-tour
-      gedit
-      cheese # webcam tool
-      gnome-music
-      #gedit # text editor
-      epiphany # web browser
-      geary # email reader
-      gnome-characters
-      tali # poker game
-      iagno # go game
-      hitori # sudoku game
-      atomix # puzzle game
-      yelp # Help view
-      gnome-contacts
-      gnome-initial-setup
-      #baobab      # disk usage analyzer
-      #eog         # image viewer
-      simple-scan # document scanner
-      totem # video player
-      #evince      # document viewer
-      #file-roller # archive manager
-      #seahorse    # password manager
-    ];
+    gnome-photos
+    gnome-tour
+    gedit
+    cheese # webcam tool
+    gnome-music
+    #gedit # text editor
+    epiphany # web browser
+    geary # email reader
+    gnome-characters
+    tali # poker game
+    iagno # go game
+    hitori # sudoku game
+    atomix # puzzle game
+    yelp # Help view
+    gnome-contacts
+    gnome-initial-setup
+    #baobab      # disk usage analyzer
+    #eog         # image viewer
+    simple-scan # document scanner
+    totem # video player
+    #evince      # document viewer
+    #file-roller # archive manager
+    #seahorse    # password manager
+  ];
   programs.dconf.enable = true;
   environment.systemPackages = with pkgs; [
     gnome-tweaks

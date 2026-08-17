@@ -11,7 +11,7 @@
   gdk = pkgs.google-cloud-sdk.withExtraComponents (with pkgs.google-cloud-sdk.components; [
     gke-gcloud-auth-plugin
   ]);
-  extensions =inputs.nix-vscode-extensions.extensions.${system};
+  extensions = inputs.nix-vscode-extensions.extensions.${system};
 in {
   imports = [
     (import (builtins.fetchurl {
@@ -192,7 +192,6 @@ in {
       };
     };
   };
-
 
   programs.vscodium = {
     enable = true;

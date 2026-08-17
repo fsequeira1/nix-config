@@ -12,7 +12,6 @@
     (modulesPath + "/installer/scan/not-detected.nix")
   ];
 
-
   boot = {
     extraModulePackages = [];
     kernelModules = ["kvm-intel"];

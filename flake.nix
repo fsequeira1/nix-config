@@ -34,8 +34,8 @@
     };
     user = "fsequeira";
     inherit (self) outputs;
-    mkHost = hostname: 
-     nixpkgs.lib.nixosSystem {
+    mkHost = hostname:
+      nixpkgs.lib.nixosSystem {
         specialArgs = {inherit inputs user outputs hostname;};
         modules = [
           {environment.systemPackages = [alejandra.defaultPackage.${system}];}
@@ -45,36 +45,35 @@
           ./modules/nixos/laptop.nix
           ./modules/nixos/docker.nix
           ./modules/nixos/security.nix
-        
-        {
-        networking.hostName = hostname;
-        system.autoUpgrade = {
-          enable = true;
-          dates = "daily";
-          flake = "github:fsequeira1/nix-config#${hostname}";
-          flags = [
-            "--update-input"
-            "nixpkgs"
-            "--no-write-lock-file"
-            "-L"
-          ];
-        };
-      }
 
-        home-manager.nixosModules.home-manager
-        {
-          home-manager.useUserPackages = true;
-          home-manager.backupFileExtension = "hm-backup";
-          home-manager.extraSpecialArgs = {inherit unstable user system inputs outputs;};
-          home-manager.users.${user} = import ./modules/home-manager/home.nix;
-        }
-      ];
-    };
+          {
+            networking.hostName = hostname;
+            system.autoUpgrade = {
+              enable = true;
+              dates = "daily";
+              flake = "github:fsequeira1/nix-config#${hostname}";
+              flags = [
+                "--update-input"
+                "nixpkgs"
+                "--no-write-lock-file"
+                "-L"
+              ];
+            };
+          }
 
-    in {
-      nixosConfigurations = {
-        bumblebee = mkHost "bumblebee";
-        wasp = mkHost "wasp";
+          home-manager.nixosModules.home-manager
+          {
+            home-manager.useUserPackages = true;
+            home-manager.backupFileExtension = "hm-backup";
+            home-manager.extraSpecialArgs = {inherit unstable user system inputs outputs;};
+            home-manager.users.${user} = import ./modules/home-manager/home.nix;
+          }
+        ];
+      };
+  in {
+    nixosConfigurations = {
+      bumblebee = mkHost "bumblebee";
+      wasp = mkHost "wasp";
     };
   };
 }
