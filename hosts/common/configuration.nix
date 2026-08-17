@@ -34,11 +34,16 @@
     loader.efi.canTouchEfiVariables = true;
     kernel.sysctl = {"vm.swappiness" = 10;};
   };
-  # Disable nerwork wait-online to speed up boot
-  systemd.services.NetworkManager-wait-online.enable = lib.mkForce false;
-  systemd.services.systemd-networkd-wait-online.enable = lib.mkForce false;
-  systemd.services.systemd-rfkill.enable = false;
-  systemd.sockets.systemd-rfkill.enable = false;
+  
+  systemd ={
+    sockets.systemd-rfkill.enable = false;
+    services = {
+      # Disable nerwork wait-online to speed up boot
+      NetworkManager-wait-online.enable = lib.mkForce false;
+      systemd-networkd-wait-online.enable = lib.mkForce false;
+      systemd-rfkill.enable = false;
+    };
+  };
 
   services = {
     pulseaudio.enable = false;
@@ -61,6 +66,8 @@
       autoLogin.enable = true;
       autoLogin.user = "${user}";
     };
+    # speed up boot use NetworkManager's internal DNS management or switch to systemd-resolved, which is highly optimized for modern Linux boots.
+    resolved.enable = true;
     #tailscale
     tailscale = {
       enable = true;
