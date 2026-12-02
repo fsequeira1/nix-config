@@ -128,7 +128,7 @@ in {
     usbutils # lsusb
     powertop
     lshw
-    antigravity-fhs
+    unstable.antigravity-ide-fhs
 
     #gaming
     steam-tui

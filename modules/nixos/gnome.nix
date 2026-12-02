@@ -15,7 +15,7 @@
   # List packages installed in system profile. To search, run:
   # $ nix search wget
   environment.gnome.excludePackages = with pkgs; [
-    gnome-photos
+    #gnome-photos
     gnome-tour
     gedit
     cheese # webcam tool
